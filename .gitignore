@@ -1,0 +1,12 @@
+build/
+build*/
+x64/
+.vs/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.user
+*.sync-conflict-*
+~syncthing~*.tmp
+tmp_raii.txt
