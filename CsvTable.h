@@ -2,20 +2,19 @@
 #include <map>
 #include <string>
 #include <vector>
-using namespace std;
 
 class CsvTable
 {
 public:
-    explicit CsvTable(const string& file);
-    const vector<double>& column(const string& name) const;
+    explicit CsvTable(const std::string& file);
+    const std::vector<double>& column(const std::string& name) const;
     int rows() const;
-    string header() const;
+    std::string header() const;
 
 private:
-    string file_;
-    string header_;
+    std::string file_;
+    std::string header_;
     int rows_ = 0;
-    vector<string> names_;
-    map<string, vector<double>> cols_;
+    std::vector<std::string> names_;
+    std::map<std::string, std::vector<double>> cols_;
 };

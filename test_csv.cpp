@@ -4,9 +4,9 @@
 #include <stdexcept>
 #include <string>
 
-static void check(bool cond, const string& msg) {
+static void check(bool cond, const std::string& msg) {
     if (!cond) {
-        cerr << "TEST FAILED: " << msg << "\n";
+        std::cerr << "TEST FAILED: " << msg << "\n";
         std::exit(1);
     }
 }
@@ -25,8 +25,8 @@ static void test_empty() {
         (void)t;
     } catch (const std::runtime_error& e) {
         threw = true;
-        string msg = e.what();
-        check(msg.find("Empty file") != string::npos,
+        std::string msg = e.what();
+        check(msg.find("Empty file") != std::string::npos,
               "empty error should mention 'Empty file', got: " + msg);
     }
     check(threw, "empty.csv should throw runtime_error");
@@ -39,10 +39,10 @@ static void test_bad_row_and_missing_col() {
         (void)t;
     } catch (const std::invalid_argument& e) {
         threw_bad = true;
-        string msg = e.what();
-        check(msg.find("Line 3") != string::npos,
+        std::string msg = e.what();
+        check(msg.find("Line 3") != std::string::npos,
               "bad_row error should mention 'Line 3', got: " + msg);
-        check(msg.find("RF2") != string::npos,
+        check(msg.find("RF2") != std::string::npos,
               "bad_row error should mention 'RF2', got: " + msg);
     }
     check(threw_bad, "bad_row.csv should throw invalid_argument");
@@ -53,10 +53,10 @@ static void test_bad_row_and_missing_col() {
         (void)t.column("RF2");
     } catch (const std::runtime_error& e) {
         threw_missing = true;
-        string msg = e.what();
-        check(msg.find("Missing required column") != string::npos,
+        std::string msg = e.what();
+        check(msg.find("Missing required column") != std::string::npos,
               "missing_col error should mention 'Missing required column', got: " + msg);
-        check(msg.find("RF2") != string::npos,
+        check(msg.find("RF2") != std::string::npos,
               "missing_col error should mention 'RF2', got: " + msg);
     }
     check(threw_missing, "missing_col.csv should throw runtime_error");
@@ -64,10 +64,10 @@ static void test_bad_row_and_missing_col() {
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        cerr << "Usage: test_csv <normal|empty|bad_row>\n";
+        std::cerr << "Usage: test_csv <normal|empty|bad_row>\n";
         return 1;
     }
-    string mode = argv[1];
+    std::string mode = argv[1];
     if (mode == "normal") {
         test_normal();
     } else if (mode == "empty") {
@@ -75,7 +75,7 @@ int main(int argc, char* argv[]) {
     } else if (mode == "bad_row") {
         test_bad_row_and_missing_col();
     } else {
-        cerr << "Unknown test mode: " << mode << "\n";
+        std::cerr << "Unknown test mode: " << mode << "\n";
         return 1;
     }
     return 0;
