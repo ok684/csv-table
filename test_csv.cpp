@@ -62,9 +62,23 @@ static void test_bad_row_and_missing_col() {
     check(threw_missing, "missing_col.csv should throw runtime_error");
 }
 
+static void test_missing_file() {
+    bool threw = false;
+    try {
+        const CsvTable t("tests/no_such_file.csv");
+        (void)t;
+    } catch (const std::runtime_error& e) {
+        threw = true;
+        std::string msg = e.what();
+        check(msg.find("Cannot open file") != std::string::npos,
+              "missing file error should mention 'Cannot open file', got: " + msg);
+    }
+    check(threw, "missing file should throw runtime_error");
+}
+
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cerr << "Usage: test_csv <normal|empty|bad_row>\n";
+        std::cerr << "Usage: test_csv <normal|empty|bad_row|missing_file>\n";
         return 1;
     }
     std::string mode = argv[1];
@@ -74,6 +88,8 @@ int main(int argc, char* argv[]) {
         test_empty();
     } else if (mode == "bad_row") {
         test_bad_row_and_missing_col();
+    } else if (mode == "missing_file") {
+        test_missing_file();
     } else {
         std::cerr << "Unknown test mode: " << mode << "\n";
         return 1;
