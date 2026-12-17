@@ -71,6 +71,15 @@ const std::vector<double>& CsvTable::column(const std::string& name) const {
     return it->second;
 }
 
+std::optional<size_t> CsvTable::column_index(const std::string& name) const {
+    for (size_t i = 0; i < names_.size(); ++i) {
+        if (names_[i] == name) {
+            return i;
+        }
+    }
+    return std::nullopt;
+}
+
 int CsvTable::rows() const { return rows_; }
 
 std::string CsvTable::header() const { return header_; }

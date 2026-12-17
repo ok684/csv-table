@@ -76,9 +76,26 @@ static void test_missing_file() {
     check(threw, "missing file should throw runtime_error");
 }
 
+static void test_column_index() {
+    const CsvTable t("data.txt");
+
+    auto idx_step = t.column_index("step");
+    check(idx_step.has_value(), "step column should be found");
+    check(*idx_step == 0, "step column index should be 0");
+
+    auto idx_rf2 = t.column_index("RF2");
+    check(idx_rf2.has_value(), "RF2 column should be found");
+    check(*idx_rf2 == 3, "RF2 column index should be 3");
+
+    auto idx_missing = t.column_index("NoSuch");
+    check(!idx_missing.has_value(), "NoSuch column should return nullopt");
+    check(idx_missing.value_or(999) == 999, "value_or should return fallback 999");
+    check(!idx_missing.has_value(), "value_or should not modify the original optional");
+}
+
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cerr << "Usage: test_csv <normal|empty|bad_row|missing_file>\n";
+        std::cerr << "Usage: test_csv <normal|empty|bad_row|missing_file|column_index>\n";
         return 1;
     }
     std::string mode = argv[1];
@@ -90,6 +107,8 @@ int main(int argc, char* argv[]) {
         test_bad_row_and_missing_col();
     } else if (mode == "missing_file") {
         test_missing_file();
+    } else if (mode == "column_index") {
+        test_column_index();
     } else {
         std::cerr << "Unknown test mode: " << mode << "\n";
         return 1;
